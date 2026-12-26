@@ -17,3 +17,4 @@ jobs:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./src
         cname: stinaq.se
+        enable_jekyll: true

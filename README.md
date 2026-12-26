@@ -2,7 +2,7 @@
 
 My personal site with photography, paintings and applications, live at [stinaq.se](https://stinaq.se).
 
-It's plain HTML and CSS: no JavaScript, no dependencies and no build step.
+It's plain HTML and CSS with no JavaScript. [Jekyll](https://jekyllrb.com) puts the shared menu and `<head>` around each page. GitHub Pages runs it automatically, so you only need to install it to preview locally.
 
 ## Structure
 
@@ -10,6 +10,7 @@ Everything that gets published is in `src/`:
 
 | Path | What it is |
 | --- | --- |
+| `_layouts/default.html` | The menu and `<head>`, shared by all pages |
 | `index.html` | Start page, just the title and menu |
 | `photography.html` | Photos: studio, analog, journalism, animals |
 | `paintings.html` | Paintings: abstract, portraits |
@@ -21,13 +22,33 @@ Everything that gets published is in `src/`:
 
 ## Preview locally
 
-Requires Python 3. From the root of the repo:
+The pages have to be built by Jekyll, so opening the HTML files directly won't show the menu or styling.
+
+### First time only
+
+1. Install Ruby 3 or newer. Check what you have with `ruby -v`. The Ruby that comes with macOS is too old, so install a newer one:
+
+   - **Mac**, with [Homebrew](https://brew.sh): run `brew install ruby`, then follow the instructions it prints about adding Ruby to your `PATH`, and open a new terminal.
+   - **Windows**: use [RubyInstaller](https://rubyinstaller.org), the version **with Devkit**, and keep the default choices.
+   - **Ubuntu/Debian**: run `sudo apt install ruby-full build-essential`.
+
+2. From the root of the repo, install Jekyll:
+
+   ```bash
+   bundle install
+   ```
+
+   If `bundle` isn't found, run `gem install bundler` first. If you get a permission error on Linux, run `bundle config set --local path vendor/bundle` and try again.
+
+### Every time
+
+From the root of the repo:
 
 ```bash
-python3 -m http.server 8000 --directory src
+bundle exec jekyll serve --source src
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:4000>. Saved changes are rebuilt automatically, just reload the page. Stop it with `Ctrl+C`.
 
 ## Add a picture
 
@@ -38,13 +59,36 @@ Then open <http://localhost:8000>.
    <img src="img/painting/portfolio-painting-13.jpg" alt="Portrait of ..." />
    ```
 
-For a new category, also add an `<h3 class="content-heading" id="...">` and a link to it in the `sub-menu` at the top of the page.
+For a new category, also add an `<h3 class="content-heading" id="...">` and add the same id to the `sub_menu` list at the top of the file.
 
-The menu and `<head>` are copied into every page, so changes there have to be made in all five HTML files.
+## Change the menu or add a page
+
+The menu is in `src/_layouts/default.html`. Change it there and every page gets it.
+
+Each page starts with a few settings between `---` lines, followed by only that page's own content. To add a page:
+
+1. Create e.g. `src/drawings.html`:
+
+   ```html
+   ---
+   layout: default
+   title: StinaQ.se Drawings
+   section: drawings
+   ---
+   <div class="text-content">
+     <h2>Drawings</h2>
+   </div>
+   ```
+
+2. Add it to the menu in `src/_layouts/default.html`, by copying one of the existing lines and changing the name in all four places. `section` is what highlights the current page in the menu.
+
+3. Give it a color in `src/css/styles.css`, by looking at how `about-link` is done.
+
+The page's address is the file name without `.html`, so this one becomes `stinaq.se/drawings`. Link to it as `/drawings`, without `.html` and without a slash at the end.
 
 ## Deploy
 
-Push to `main`. The GitHub Action in `.github/workflows/deploy.yml` publishes `src/` to the `gh-pages` branch, which GitHub Pages serves. The custom domain is set by `cname` in the same file.
+Push to `main`. The GitHub Action in `.github/workflows/deploy.yml` publishes `src/` to the `gh-pages` branch, and GitHub Pages builds it with Jekyll and serves it. The custom domain is set by `cname` in the same file.
 
 ## Rights
 

@@ -1,0 +1,48 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description | default: 'StinaQ photography and painting' }}">
+  <meta name="author" content="Stina Qvarnström">
+  <link rel="stylesheet" href="/css/styles.css?v=1.1">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Raleway:wght@100;200;400&display=swap"
+    rel="stylesheet">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body>
+  <div class="app-menu{% if page.section %} sub-page{% endif %}">
+    <h1 class="main-title"><a href="/">StinaQ</a></h1>
+    <div class="main-menu">
+      <h3 class="photography-link{% if page.section == 'photography' %} active{% endif %}"><a href="/photography">photography</a></h3>
+      <h3 class="paintings-link{% if page.section == 'paintings' %} active{% endif %}"><a href="/paintings">paintings</a></h3>
+      <h3 class="applications-link{% if page.section == 'applications' %} active{% endif %}"><a href="/applications">applications</a></h3>
+      <h3 class="about-link{% if page.section == 'about' %} active{% endif %}"><a href="/about">about</a></h3>
+    </div>
+    {%- if page.sub_menu %}
+    <div class="sub-menu {{ page.section }}-link">
+      {%- for item in page.sub_menu %}
+      <a href="#{{ item }}">{{ item }}</a>
+      {%- unless forloop.last %}
+      |
+      {%- endunless %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+  {%- if page.section %}
+  <div class="app-content">
+{{ content }}
+  </div>
+  {%- endif %}
+</body>
+
+</html>

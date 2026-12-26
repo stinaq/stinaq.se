@@ -1,6 +1,6 @@
 # stinaq.se
 
-My personal site with photography and paintings, live at [stinaq.se](https://stinaq.se).
+My personal site with photography, paintings and applications, live at [stinaq.se](https://stinaq.se).
 
 It's plain HTML and CSS: no JavaScript, no dependencies and no build step.
 
@@ -13,6 +13,7 @@ Everything that gets published is in `src/`:
 | `index.html` | Start page, just the title and menu |
 | `photography.html` | Photos: studio, analog, journalism, animals |
 | `paintings.html` | Paintings: abstract, portraits |
+| `applications.html` | Links to my deployed apps |
 | `about.html` | About text and contact |
 | `css/styles.css` | All the styling |
 | `img/painting/` | Paintings |
@@ -39,7 +40,7 @@ Then open <http://localhost:8000>.
 
 For a new category, also add an `<h3 class="content-heading" id="...">` and a link to it in the `sub-menu` at the top of the page.
 
-The menu and `<head>` are copied into every page, so changes there have to be made in all four HTML files.
+The menu and `<head>` are copied into every page, so changes there have to be made in all five HTML files.
 
 ## Deploy
 

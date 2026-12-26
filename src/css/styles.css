@@ -96,6 +96,11 @@ a {
   color: #b98389;
 }
 
+.applications-link > *,
+.applications-link {
+  color: #86698f;
+}
+
 .about-link > *,
 .about-link {
   color: #95a472;
@@ -135,6 +140,10 @@ a {
   padding: 2rem;
   max-width: 30rem;
   margin: 0 auto;
+}
+
+.text-content .content-heading:first-child {
+  margin-top: 0;
 }
 
 .text-content p {
